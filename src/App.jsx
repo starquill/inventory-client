@@ -3,9 +3,12 @@ import CategoryForm from './componenets/categoryForm'
 import ItemForm from './componenets/ItemForm'
 import ItemList from './componenets/ItemList';
 import CategoryList from './componenets/CategoryList';
+import EditItemModal from './componenets/EditItemModal';
 
 function App(){
   const [categories,setCategories]=useState([]);
+  const [editingItem, setEditingItem] = useState(null);
+  
   const [items,setItem]=useState([]);
   const categoryFetch=async()=>{
     try{
@@ -26,6 +29,13 @@ function App(){
     }
   }
   useEffect(()=>{categoryFetch(); itemFetch();},[]);
+  const handleItemUpdated = (updatedItem) => {
+    const updatedItemsList = items.map(item =>
+      item._id === updatedItem._id ? updatedItem : item
+    );
+    setItem(updatedItemsList);
+  };
+ 
   return(
     <div>
       <h1>Inventory Management System</h1>
@@ -36,8 +46,14 @@ function App(){
       <CategoryList 
         categories={categories} categoryFetch={categoryFetch} />
       <hr />
-      <ItemList items={items} fetchItems={itemFetch} />
+      <ItemList items={items} fetchItems={itemFetch} onEditClick={(item)=>setEditingItem(item)} />
       <hr />
+      <EditItemModal 
+        item={editingItem} 
+        categories={categories}
+        onClose={() => setEditingItem(null)}
+        onItemUpdated={handleItemUpdated}
+      />
     </div>
   )
 }

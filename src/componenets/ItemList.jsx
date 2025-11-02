@@ -1,4 +1,4 @@
-function ItemList({items,fetchItems}){
+function ItemList({items,fetchItems,onEditClick}){
     const handleDelete=async (ItemId)=>{
         if(!window.confirm('Are you sure you want to delete this item?')){
             return
@@ -22,6 +22,7 @@ function ItemList({items,fetchItems}){
             <li key={item._id}>
               <strong>{item.name}</strong> - Quantity: {item.quantity}
               <em> (Category: {item.category?.name})</em>
+              <button onClick={() => onEditClick(item)}>Edit</button>
               <button onClick={() => handleDelete(item._id)}>
                 Delete
               </button>
