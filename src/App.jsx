@@ -2,6 +2,7 @@ import { useState,useEffect } from "react"
 import CategoryForm from './componenets/categoryForm'
 import ItemForm from './componenets/ItemForm'
 import ItemList from './componenets/ItemList';
+import CategoryList from './componenets/CategoryList';
 
 function App(){
   const [categories,setCategories]=useState([]);
@@ -31,13 +32,12 @@ function App(){
       <CategoryForm FetchCategory={categoryFetch}/>
       <hr />
       <ItemForm categories={categories} onItemAdded={itemFetch} />
-      <h2>categories</h2>
-      <ul>{ 
-      categories.map(category=>(
-        <li key={category._id}>{category.name}</li>
-      ))}</ul>
+      <hr />
+      <CategoryList 
+        categories={categories} categoryFetch={categoryFetch} />
       <hr />
       <ItemList items={items} fetchItems={itemFetch} />
+      <hr />
     </div>
   )
 }

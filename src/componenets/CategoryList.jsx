@@ -1,0 +1,33 @@
+function CategoryList({categories,categoryFetch}){
+    const handleDelete=async(CategoryId)=>{
+        if(!window.confirm('Are you sure you want to delete this category?'))
+            return;
+        try{
+            const response=await fetch(`http://localhost:3000/categories/${CategoryId}`,{
+                method:'DELETE'
+            })
+            if(!response.ok)
+                throw new Error('Failed to delete category');
+            categoryFetch();
+
+        }catch(error){
+            console.error('Error deleting Category:', error);
+        }
+
+    }
+    return(
+        <div>
+        <h2>Categories</h2>
+        <ul>
+        {
+            categories.map(category=>(
+                <li key={category._id}>{category.name}
+                <button onClick={()=>handleDelete(category._id)}>Delete</button>
+            </li>
+            ))
+        }
+        </ul>
+        </div>
+    )
+}
+export default CategoryList;
