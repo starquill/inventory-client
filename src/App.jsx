@@ -44,7 +44,7 @@ function App(){
       <ItemForm categories={categories} onItemAdded={itemFetch} />
       <hr />
       <CategoryList 
-        categories={categories} categoryFetch={categoryFetch} />
+        categories={categories} categoryFetch={categoryFetch} itemFetch={itemFetch}/>
       <hr />
       <ItemList items={items} fetchItems={itemFetch} onEditClick={(item)=>setEditingItem(item)} />
       <hr />

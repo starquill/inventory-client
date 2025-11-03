@@ -1,4 +1,4 @@
-function CategoryList({categories,categoryFetch}){
+function CategoryList({categories,categoryFetch,itemFetch}){
     const handleDelete=async(CategoryId)=>{
         if(!window.confirm('Are you sure you want to delete this category?'))
             return;
@@ -9,7 +9,7 @@ function CategoryList({categories,categoryFetch}){
             if(!response.ok)
                 throw new Error('Failed to delete category');
             categoryFetch();
-
+            itemFetch();
         }catch(error){
             console.error('Error deleting Category:', error);
         }
