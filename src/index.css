@@ -152,3 +152,21 @@ li em {
   display: flex;
   flex-direction: column;
 }
+
+.navbar {
+  background-color: #333;
+  padding: 1rem;
+  border-radius: 5px;
+  margin-bottom: 1.5rem;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin-right: 1rem;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
