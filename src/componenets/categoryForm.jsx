@@ -36,6 +36,14 @@ function CategoryForm({ FetchCategory }) {
 
   return (
     <form onSubmit={handleSubmit}>
+      <h3>Create New Category</h3>
+      <input 
+        type="text" 
+        placeholder="Category Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <button type="submit">Add Category</button>
     </form>
   )
 }

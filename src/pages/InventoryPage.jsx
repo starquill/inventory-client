@@ -1,7 +1,7 @@
 import { useState,useEffect } from "react"
 import CategoryForm from '../componenets/categoryForm'
 import ItemForm from '../componenets/ItemForm'
-import ItemList from '../componenets/ItemList';
+import ItemList from '../componenets/ItemList'
 import CategoryList from '../componenets/CategoryList';
 import EditItemModal from '../componenets/EditItemModal';
 
