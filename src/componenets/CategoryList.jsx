@@ -2,9 +2,17 @@ function CategoryList({categories,categoryFetch,itemFetch}){
     const handleDelete=async(CategoryId)=>{
         if(!window.confirm('Are you sure you want to delete this category?'))
             return;
+        const token = localStorage.getItem('token');
+        if (!token) {
+        alert('You are not logged in!');
+        return;
+        }
         try{
             const response=await fetch(`http://localhost:3000/categories/${CategoryId}`,{
-                method:'DELETE'
+                method:'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                  }
             })
             if(!response.ok)
                 throw new Error('Failed to delete category');

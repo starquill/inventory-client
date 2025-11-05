@@ -3,9 +3,18 @@ function ItemList({items,fetchItems,onEditClick}){
         if(!window.confirm('Are you sure you want to delete this item?')){
             return
         }
+        const token = localStorage.getItem('token');
+        if (!token) {
+          alert('You are not logged in!');
+          return;
+        }
         try{
             const response=await fetch(`http://localhost:3000/item/${ItemId}`,{
                 method:'DELETE',
+                headers: {
+                  'Authorization': `Bearer ${token}`
+                }
+                
             })
             if(!response.ok)
                 throw new Error('failed to delete item');
